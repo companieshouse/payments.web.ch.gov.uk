@@ -29,6 +29,11 @@ Key                | Description
 `HUMAN_LOG`        |For human readable logs
 `OTEL_LOG_ENABLED` |Set to `true` to export logs, traces and metrics via OpenTelemetry (default `false`)
 `OTEL_EXPORTER_OTLP_ENDPOINT`|Base URL of the OTLP collector; `/v1/logs`, `/v1/traces` and `/v1/metrics` are appended
+`FEATURE_FLAG_WELSH_LANG_ENABLED_031126`| `false` with its value set explicitly per environment in the `ECS service configuration` | Temporary Welsh rollout flag, mapped to `welshLanguage.enabled`. When `true`, the language selector is shown on every journey that uses company lookup. When `false` or unset, the selector is shown only to users whose shared session already holds a language, so journeys that already offer Welsh keep working and English-only journeys are unchanged. |
+
+The page always follows the language held in the shared CHS session (`lang`), and `?lang=cy` or `?lang=en` changes it. The flag only controls where the selector is offered.
+
+Flag removal is tracked in [COM-177](https://companieshouse.atlassian.net/browse/COM-177). When removing it, keep `welshLanguage.enabled=true` in `application.properties`: the shared `common-web-java` layout reads that property to show the selector.
 
 
 ### Web Pages
