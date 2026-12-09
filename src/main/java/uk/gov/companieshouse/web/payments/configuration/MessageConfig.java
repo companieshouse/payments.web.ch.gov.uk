@@ -29,14 +29,25 @@ public class MessageConfig implements WebMvcConfigurer {
     }
 
     /**
+     * Provides access to the current CH session.
+     *
+     * @return the shared session provider
+     */
+    @Bean
+    public SessionProvider sessionProvider() {
+        return new SessionProvider();
+    }
+
+    /**
      * Creates a locale resolver that reads the language preference from the
      * shared CH session, defaulting to English when no preference is present.
      *
+     * @param sessionProvider the provider of the current CH session
      * @return the shared session locale resolver
      */
     @Bean
-    public LocaleResolver localeResolver() {
-        return new ChSessionLocaleResolver(new SessionProvider(), Locale.ENGLISH);
+    public LocaleResolver localeResolver(SessionProvider sessionProvider) {
+        return new ChSessionLocaleResolver(sessionProvider, Locale.ENGLISH);
     }
 
     @Bean
