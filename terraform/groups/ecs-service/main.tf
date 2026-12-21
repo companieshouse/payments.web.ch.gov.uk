@@ -1,21 +1,21 @@
-provider "aws" {
-  region = var.aws_region
-}
 
 terraform {
-  backend "s3" {
-  }
-  required_version = "~> 1.3"
+  required_version = ">= 1.3, < 2.0"
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = "~> 4.54.0"
+      version = "4.67.0"
     }
     vault = {
       source  = "hashicorp/vault"
-      version = "~> 3.18.0"
+      version = "5.14.0"
     }
   }
+
+  backend "s3" {}
+}
+provider "aws" {
+  region = var.aws_region
 }
 
 module "secrets" {
@@ -29,7 +29,7 @@ module "secrets" {
 
 module "ecs-service" {
   source = "git@github.com:companieshouse/terraform-modules//aws/ecs/ecs-service?ref=1.0.369"
-  
+
   # Environmental configuration
   environment             = var.environment
   aws_region              = var.aws_region
@@ -44,8 +44,8 @@ module "ecs-service" {
   lb_listener_paths                 = local.lb_listener_paths
   health_check_grace_period_seconds = 240
   healthcheck_healthy_threshold     = "2"
-  multilb_setup                   = false
-  
+  multilb_setup                     = false
+
   # ECS Task container health check
   use_task_container_healthcheck = true
   healthcheck_path               = local.healthcheck_path
